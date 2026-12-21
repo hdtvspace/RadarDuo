@@ -65,4 +65,15 @@ Die Regressionstests verwenden ausschließlich temporäre Testdaten. Ein Dauerla
 
 ## Lizenzen
 
-Siehe DATEN.md für die Lizenzen der mitgelieferten Daten. Eine separate Lizenz für den Programmcode ist noch nicht festgelegt.
+Der eigene RadarDuo-Programmcode und die zugehörige eigene Dokumentation stehen unter der [MIT-Lizenz](LICENSE).
+
+Copyright (c) 2026 hdtvspace.
+
+Die eingebundenen Daten Dritter sind von der MIT-Lizenz ausgenommen und behalten ihre jeweiligen Nutzungsbedingungen.
+
+| Daten | Lizenz |
+| --- | --- |
+| Natural Earth und OurAirports (`north.json`, `south.json`) | Public Domain |
+| OpenFlights (`airlines.json`) | ODbL 1.0, für die einzelnen Inhalte DbCL 1.0 |
+
+Dies gilt auch für die entsprechenden Datensätze, wenn sie in erzeugte HTML-Dateien eingebettet werden. Quellen und nähere Lizenzinformationen stehen in [DATEN.md](DATEN.md).

@@ -15,4 +15,4 @@ Auswahl eindeutiger dreistelliger ICAO-Präfixe mit Aktivkennzeichnung, reduzier
 Diese abgeleitete Datenbank wird unter ODbL 1.0 bereitgestellt. Für die einzelnen Inhalte gilt die Database Contents License 1.0.
 https://opendatacommons.org/licenses/odbl/1-0/
 https://opendatacommons.org/licenses/dbcl/1-0/
-Die vollständige abgeleitete Datenbank ist als airlines.json und über den Download im Kartentab erhältlich. Bei Weitergabe die Quellen- und Lizenzhinweise beibehalten. Diese Datenlizenzen betreffen die genannten Daten und legen keine Softwarelizenz für den übrigen Code fest.
+Die vollständige abgeleitete Datenbank ist als airlines.json und über den Download im Kartentab erhältlich. Bei Weitergabe die Quellen- und Lizenzhinweise beibehalten. Der eigene RadarDuo-Programmcode und die zugehörige eigene Dokumentation stehen unter der [MIT-Lizenz](LICENSE), Copyright (c) 2026 hdtvspace. Diese MIT-Lizenz erstreckt sich nicht auf die in diesem Dokument genannten Daten Dritter, auch wenn sie in erzeugte HTML-Dateien eingebettet werden. Die oben beschriebenen Datenlizenzen und Quellenhinweise bleiben unverändert.
