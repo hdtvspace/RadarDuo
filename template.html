@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@NAME@ · ADS-B Station 2.1.1</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#08111c;--panel:#101d2c;--soft:#152538;--rule:#25374a;--ink:#f1f6fc;--mut:#9bafc5;--accent:#50ded0;--blue:#81b8ff;--warn:#ffc071;--err:#ff8488;--shade:#0b1725}
+:root.light{color-scheme:light;--bg:#edf3f7;--panel:#fff;--soft:#eaf1f6;--rule:#d8e2eb;--ink:#14283c;--mut:#52687e;--accent:#00776a;--blue:#2166b0;--warn:#955400;--err:#b52f38;--shade:#f7fafc}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}main,nav{max-width:1510px;margin:auto;padding:0 3vw}header{background:var(--panel);border-bottom:1px solid var(--rule)}
+nav,.row,.tools,.heading,.line,.tag,.brand{display:flex;align-items:center;gap:12px}nav{min-height:74px;justify-content:space-between}.brand{font-size:18px;font-weight:730;letter-spacing:-.4px}.brand svg{color:var(--accent)}.tools{gap:8px;flex-wrap:wrap}
+button,input,select,.button{font:inherit;color:inherit;border:1px solid var(--rule);background:var(--panel);border-radius:8px;padding:8px 12px;min-height:37px}button,.button,select{cursor:pointer}button:hover,.button:hover,select:hover{background:var(--soft);border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent)}button svg{vertical-align:middle}button.icon{padding:7px 10px}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,3vw,32px);letter-spacing:-1px}h2{font-size:16px;letter-spacing:-.3px}.heading,.line{justify-content:space-between;flex-wrap:wrap}.heading{margin:25px 0 20px}.mut,small,footer{color:var(--mut)}small{font-size:12px;font-weight:450}.tag{border-radius:20px;font-size:12px;font-weight:650;gap:7px;color:var(--mut);background:var(--soft);padding:5px 11px}.tag:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}.good{color:var(--accent)}.warn{color:var(--warn)}.bad{color:var(--err)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}article,dialog{background:var(--panel);border:1px solid var(--rule);border-radius:14px;min-width:0;overflow:hidden}article{padding:19px}.kpi .line{color:var(--mut);font-weight:550;font-size:13px}.kpi svg{color:var(--accent)}.kpi:nth-child(even) svg{color:var(--blue)}.big{font-size:31px;font-weight:670;letter-spacing:-1px;margin:6px 0 2px}.big small{font-size:15px;letter-spacing:0}
+.center{grid-template-columns:minmax(0,2.4fr) minmax(290px,1fr);margin:16px 0;align-items:start}.center article:first-child{padding:0}.tablehead{padding:17px 18px}.tablehead input{max-width:200px;background:var(--shade);width:100%}.scroll{overflow:auto;max-height:510px;min-height:280px}
+table{width:100%;border-spacing:0;white-space:nowrap;font-size:13px}th{position:sticky;top:0;background:var(--soft);z-index:1;text-align:right}th button{border:0;background:none;color:var(--mut);font-size:12px;min-height:43px;padding:8px 9px;width:100%;text-align:inherit}th button:hover,th[aria-sort] button{color:var(--accent)}td{text-align:right;border-bottom:1px solid var(--rule);padding:12px 10px}td:first-child,th:first-child{padding-left:12px}td:last-child,th:last-child{padding-right:17px}td:nth-child(-n+3),th:nth-child(-n+3){text-align:left}td:first-child{color:var(--accent);font-weight:650;padding-left:21px}td:nth-child(3){color:var(--mut)}tbody tr:hover,tr.selected{background:var(--soft)}tbody tr{cursor:pointer}td.empty{text-align:center;height:200px;color:var(--mut);white-space:normal;cursor:default}.foot{padding:12px 18px;background:var(--shade);color:var(--mut);font-size:12px}.radar canvas{width:100%;max-width:333px;display:block;margin:6px auto;aspect-ratio:1}.radar select{font-size:12px;min-height:30px;padding:4px 8px}.bottom{grid-template-columns:1.25fr 1fr 1fr}.metrics .line{border-top:1px solid var(--rule);padding:9px 0;font-size:13px}.metrics .line:first-child{margin-top:14px}.metrics span{color:var(--mut)}.metrics b{font-weight:600;overflow-wrap:anywhere}.bar{height:4px;border-radius:4px;background:var(--soft);margin:-4px 0 9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}.note{padding:13px 15px;border:1px solid var(--rule);border-radius:10px;margin-bottom:16px;background:var(--soft)}[hidden]{display:none!important}dialog{color:var(--ink);width:min(510px,94%);padding:22px;max-height:90vh;overflow:auto}dialog::backdrop{background:#020a14a8}dialog p{margin:14px 0}code{overflow-wrap:anywhere;color:var(--accent)}footer{padding:18px 0 26px;font-size:12px}#clock{font-family:ui-monospace,monospace;font-size:17px}#detail{color:var(--blue);overflow-wrap:anywhere}
+@media(max-width:1130px){.center{grid-template-columns:minmax(0,1fr) 280px}.grid{gap:10px}main,nav{padding:0 2vw}article{padding:15px}}
+@media(max-width:970px){.center,.bottom{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.scroll{min-height:0}.heading{margin-top:15px}.brand{font-size:16px}.tools{gap:5px}.tools button{font-size:12px;padding:7px}.brand span{display:none}}
+@media(max-width:560px){nav{min-height:60px}.kpi{padding:12px}.big{font-size:25px}.kpi svg{display:none}.kpi .line{font-size:12px}.tablehead input{max-width:none}.heading>.row{width:100%;justify-content:space-between}.tablehead{padding:12px}.scroll{max-height:420px}main,nav{padding:0 12px}#pause{font-size:11px}}
+#bands{border-top:1px solid var(--rule);margin-top:14px;padding-top:12px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center}#bands b{display:block;font-size:18px}#bands div+div{border-left:1px solid var(--rule)}.kpi{background:linear-gradient(125deg,var(--panel),var(--shade))}.radar canvas{max-width:354px}#windows tr{cursor:default}.scroll{max-height:505px}#notice button{margin-left:8px}#diagnosis{overflow-wrap:anywhere}
+
+.tabs{display:flex;gap:6px;overflow:auto;margin-bottom:16px;padding-bottom:3px}.tabs button{white-space:nowrap;background:transparent;border-color:transparent;color:var(--mut);font-weight:600}.tabs .on{background:var(--soft);color:var(--accent);border-color:var(--rule)}
+[hidden]{display:none!important}.duo{grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}.trend{width:100%;height:130px;display:block;margin:10px 0}.trend path{vector-effect:non-scaling-stroke}#analysis article{margin-bottom:0}#analysis h2{margin-bottom:8px}#analysis th{padding:10px}#analysis a{color:var(--accent)}#rose svg{display:block;width:100%;max-width:400px;margin:auto}#analysis .metrics{margin-top:12px}.tabs::-webkit-scrollbar{height:3px}.tabs::-webkit-scrollbar-thumb{background:var(--rule)}@media(max-width:760px){.duo{grid-template-columns:1fr}.tabs{flex-wrap:wrap}.tabs button{font-size:13px;padding:5px 8px}}
+#geo{padding:15px}#geo .tools{gap:9px}#geo label{font-size:13px;display:flex;align-items:center}#geo input[type=checkbox]{min-height:0;accent-color:var(--accent)}#geo select,#geo input{max-width:100%}.mapwrap{position:relative;margin:15px 0;border-radius:10px;overflow:hidden}#chart{display:block;width:100%;height:clamp(380px,58vh,800px);touch-action:none;cursor:grab}#chart:active{cursor:grabbing}.zoom,.scale{position:absolute;left:14px;top:14px;display:grid;gap:5px}.zoom button{font-size:19px}.scale{bottom:12px;top:auto;border-bottom:2px solid;text-align:center;background:var(--panel);font-size:12px;pointer-events:none}#infoMap{margin:12px 0 3px;color:var(--accent)}#archiveState{display:block;margin-bottom:12px}#geo details{font-size:12px;color:var(--mut);margin-top:12px}#geo a{color:var(--blue)}#geo summary{cursor:pointer}#tabs button:nth-child(6){order:-1}#tabs button:first-child{order:-2}#plane{width:205px}
+</style></head>
+<body>
+<header><nav><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="18" r="16"/><circle cx="18" cy="18" r="10" stroke-dasharray="43 20" transform="rotate(15 18 18)"/><path d="M7 25 29 7 20 30 17 20Z" fill="currentColor" stroke="none"/></svg>RadarDuo<span>2.1.1</span></div>
+<div class="tools"><button id="pause">Pause</button><button id="settings">Datenquelle</button><button class="icon" id="theme" aria-label="Hell oder dunkel"></button></div></nav></header>
+<main><div class="heading"><div><h1>@NAME@</h1><p class="mut">@REGION@ · @HOST@ · 1090 MHz</p></div><div class="row"><span id="state" class="tag">Verbinden</span><div><div id="clock"></div><small id="stamp"></small></div></div></div>
+<div class="note" id="notice" hidden></div>
+<div class="tabs" id="tabs"><button class="on">Live</button><button>Verlauf</button><button>Reichweite</button><button>Stationen</button><button>Diagnose</button><button>Karte &amp; Spuren</button></div>@MAP@
+<div id="analysis" hidden><div class="line"><small id="asof"></small><div class="tools" id="period"><select id="hours"><option value="1">1 Stunde</option><option value="6">6 Stunden</option><option value="24" selected>24 Stunden</option><option value="168">7 Tage</option></select><button id="csv">CSV ↓</button></div></div><div id="output"></div></div><div id="livepane"><section class="grid kpis"  id="cards"></section>
+<section class="grid center"><article><div class="line tablehead"><div class="row"><h2>Flugzeuge</h2><small id="count"></small></div><input id="query" type="search" placeholder="Flug, Typ, ICAO, Airline" aria-label="Flugzeuge suchen"></div>
+<div class="scroll"><table><thead><tr id="labels"></tr></thead><tbody id="rows"></tbody></table></div><div class="foot" id="detail">Zeile auswählen für Flugdetails und Karte</div></article>
+<article class="radar"><div class="line"><h2>Empfangsradar</h2><select id="scale" aria-label="Radarradius"><option value="0">Auto</option><option>25 km</option><option>100 km</option><option>250 km</option><option>500 km</option></select></div><canvas width="680" height="680" id="plot" aria-label="Flugzeugpositionen relativ zur Antenne, Norden oben"></canvas><div class="line"><small id="range"></small><small id="pos"></small></div><div id="bands"></div></article></section>
+<section class="grid bottom">
+<article><div class="line"><h2>readsb · Empfang</h2><small id="version"></small></div><div id="rf" class="metrics"></div></article>
+<article><div class="line"><h2>Raspberry Pi @PI@</h2><small id="host">@HOST@</small></div><div id="pi" class="metrics"></div></article>
+<article><div class="line"><h2>Wingbits</h2><small id="wbtime"></small></div><div id="wb" class="metrics"></div></article>
+</section>
+<article style="margin-top:16px;padding:0"><div class="line tablehead"><h2>Decoderstatistik</h2><small>Stark = Anteil an lokal dekodierten Meldungen</small></div><div style="overflow:auto"><table style="text-align:right"><thead><tr><th style="padding:12px;color:var(--mut);font-weight:550">Zeitraum</th><th style="padding:12px;color:var(--mut);font-weight:550">Lokal</th><th style="padding:12px;color:var(--mut);font-weight:550">Gültig gesamt</th><th style="padding:12px;color:var(--mut);font-weight:550">Positionen</th><th style="padding:12px;color:var(--mut);font-weight:550">Stark</th><th style="padding:12px;color:var(--mut);font-weight:550">Max. Distanz</th></tr></thead><tbody id="windows" style="pointer-events:none"></tbody></table></div></article></div><footer class="line"><span id="coords"></span><span id="refresh"></span></footer></main>
+<dialog id="dlg"><div class="line"><h2>Datenquelle</h2><button id="close">Schließen</button></div>
+<p>Die Seite prüft auf dem Webserver des Pi die Pfade <code>/readsb/</code>, <code>/tar1090/data/</code> und <code>/radar2/</code>. Direkt als lokale Datei kannst du gespeicherte JSON-Dateien laden oder die Vorschau testen.</p>
+<div class="tools"><button id="live">Live verbinden</button><button id="demo">Demo</button><label class="button" for="files">JSON laden</label><input id="files" type="file" accept=".json,application/json" multiple hidden></div>
+<p>Für einen Schnappschuss <code>aircraft.json</code> auswählen, optional zusammen mit <code>receiver.json</code>, <code>stats.json</code>, <code>status.json</code> und <code>station.json</code>.</p>
+<p>Abfrageintervall <select id="interval"><option value="2">2 Sekunden</option><option value="5">5 Sekunden</option><option value="10">10 Sekunden</option></select></p>
+<p>Pi und Wingbits benötigen den Dienst radar2. Er schreibt <code>/radar2/station.json</code>. Es werden keine Zugangsdaten benötigt. Live-Daten nur im vertrauenswürdigen Netz bereitstellen.</p>
+<p class="mut" id="diagnosis"></p></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), num=v=>typeof v==='number'&&Number.isFinite(v), fmt=(v,n=0)=>num(v)?v.toLocaleString('de-DE',{minimumFractionDigits:n,maximumFractionDigits:n}):'–', esc=v=>String(v??'–').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=()=>Date.now()/1000, clock=t=>new Date(t*1000).toLocaleTimeString('de-DE',{timeZone:'@ZONE@',hour12:false}), unit=(v,u,n=0)=>num(v)?fmt(v,n)+' '+u:'–';
+let data={},mode='live',paused=false,selected='',sort=4,dir=1,token=0,timer,cycle=0,display=[],error='',lastOk=0;
+const icons=['M2 14l8-3V4a2 2 0 0 1 4 0v7l8 3v2l-8-1v4l3 2v1l-5-1-5 1v-1l3-2v-4l-8 1z','M2 12h5l3-8 4 16 3-8h5','M3 21 21 3M5 3h16v16','M4 20v-3m5 3v-8m5 8V8m5 12V3'];
+$('cards').innerHTML=['Mit Position','Nachrichten / s','Weitester Kontakt','Empfangsverstärkung'].map((l,i)=>'<article class="kpi"><div class="line">'+l+'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="'+icons[i]+'"/></svg></div><div class="big" id="v'+i+'"></div><small id="sub'+i+'"></small></article>').join('');
+const columns=['Callsign','Registration','Type','Alt. (m)','Dist. (km)','Seen (s)','RSSI (dBFS)','Airline'];
+columns.forEach((v,i)=>{let th=document.createElement('th'),b=document.createElement('button');b.onclick=()=>{dir=sort===i?-dir:1;sort=i;table()};th.append(b);$('labels').append(th)});
+function theme(light){document.documentElement.classList.toggle('light',light);$('theme').textContent=light?'☾':'☀';$('theme').title=light?'Dunkelmodus':'Hellmodus';try{localStorage.setItem('@HOST@-theme',light?'light':'dark')}catch{}}
+let pref;try{pref=localStorage.getItem('@HOST@-theme')}catch{}theme(pref==='light');
+$('theme').onclick=()=>{theme(!document.documentElement.classList.contains('light'));draw();paint()};
+function polar(lat,lon,a,b){
+ const r=Math.PI/180,x=lat*r,y=a*r,d=(b-lon)*r;
+ const m=Math.sin((y-x)/2)**2+Math.cos(x)*Math.cos(y)*Math.sin(d/2)**2;
+ return [12742*Math.asin(Math.sqrt(Math.min(1,m))),Math.atan2(Math.sin(d)*Math.cos(y),Math.cos(x)*Math.sin(y)-Math.sin(x)*Math.cos(y)*Math.cos(d))]
+}
+function metric(label,value,cls='',bar=null){return '<div class="line"><span>'+esc(label)+'</span><b class="'+cls+'">'+esc(value)+'</b></div>'+(num(bar)?'<div class="bar"><i style="width:'+Math.min(100,Math.max(0,bar))+'%"></i></div>':'')}
+function uptime(s){return num(s)?Math.floor(s/86400)+' T '+Math.floor(s/3600%24)+' h '+Math.floor(s/60%60)+' min':'–'}
+function render(){
+ const {aircraft:a,receiver:r={},station:p={}}=data;
+ const recent=(o,age)=>mode!=='live'||!num(o?.now)||Math.abs(o.now-now())<=age;
+ const s=recent(data.stats,155)?data.stats||{}:{},z=recent(data.status,65)?data.status||{}:{};
+ const lat=@LAT@,lon=@LON@;
+ $('coords').textContent='v2.1.1 · Antenne · '+lat.toFixed(5)+' / '+lon.toFixed(5)+' · @NAME@';
+ const arr=a?.aircraft||[];
+ display=arr.filter(x=>x&&(!num(x.seen)||x.seen<=60)).map((x,i)=>{
+ let fix=num(x.lat)&&num(x.lon)&&Math.abs(x.lat)<=90&&Math.abs(x.lon)<=180&&(!num(x.seen_pos)||x.seen_pos<=60);
+ let [d,b]=fix?polar(lat,lon,x.lat,x.lon):[null,null],alt=x.alt_baro??x.alt_geom??x.altitude;
+ const ground=alt==='ground',id=String(x.hex||i).toUpperCase();
+ return {x,id,b,d,ground,v:[String(x.flight||'').trim()||id,x.r||null,x.t||null,ground?-1e6:num(alt)?alt*.3048:null,d,x.seen,x.rssi,airline(x.flight)]}
+ });
+ const points=display.filter(x=>num(x.d)).sort((a,b)=>b.d-a.d),far=points[0];
+ $('bands').innerHTML=['< 50 km','50–200 km','≥ 200 km'].map((label,i)=>'<div><b>'+fmt(a?points.filter(t=>(t.d<50?0:t.d<200?1:2)===i).length:null)+'</b><small>'+esc(label)+'</small></div>').join('');
+ const m=s.last1min||{},l=m.local||{},valid=Array.isArray(l.accepted)?l.accepted.filter(num).reduce((a,b)=>a+b,0):l.accepted;
+ const duration=m.end-m.start,rate=num(valid)&&duration>0?valid/duration:null;
+ const gain=[s.gain_db,z.gain_db,z.gain,z.gain_actual,z.rtldev?.gain_db,m.gain,s.gain,s.latest?.gain,s.total?.gain,z.rtldev?.gain,z.local?.gain,l.gain,l.gain_db,s.latest?.local?.gain,s.total?.local?.gain,r.gain].find(num);
+ const gd=gain>100?gain/10:gain;
+ const strong=num(l.strong_signals)&&valid>0?l.strong_signals/valid*100:null;
+ const withPos=z.aircraft_with_pos??s.aircraft_with_pos??(a?points.length:null),withoutPos=z.aircraft_without_pos??s.aircraft_without_pos??(a?display.length-points.length:null);
+ [[withPos,'',num(withoutPos)?fmt(withoutPos)+' ohne Position':'Keine Daten'],[rate,'',num(valid)?fmt(valid)+' lokal · '+fmt(duration)+' s':'Lokale Meldungen'],[far?.d,'km',far?far.v[0]:'Keine Position'],[gd,'dB','Rauschen '+unit(l.noise,'dBFS',1)]].forEach(([v,u,sub],i)=>{$('v'+i).innerHTML=fmt(v,i===0?0:1)+' <small>'+u+'</small>';$('sub'+i).textContent=sub});
+ $('version').textContent=String(r.version||z.version||'').split(' ')[0];
+ $('rf').innerHTML=metric('Signal / 1 min',unit(l.signal,'dBFS',1))+metric('Spitze',unit(l.peak_signal,'dBFS',1))+metric('Stark > −3 dBFS',fmt(l.strong_signals)+' · '+unit(strong,'%',1))+metric('Verworfene Samples',fmt(l.samples_dropped),l.samples_dropped>0?'warn':'')+metric('Bad / Unbekannt',fmt(l.bad)+' / '+fmt(l.unknown_icao))+metric('Meldungen seit Start',fmt(s.total?.messages_valid??s.total?.messages??a?.messages))+metric('PPM geschätzt',unit(s.estimated_ppm,'ppm',1))+metric('Decoder-Laufzeit',uptime(z.uptime))+metric('Verlorene Samples',fmt(l.samples_lost));
+ $('windows').innerHTML=[['last1min','1 Minute'],['last5min','5 Minuten'],['last15min','15 Minuten'],['total','Seit Start']].map(([key,title])=>{
+ const w=s[key]||{},local=w.local||{},n=Array.isArray(local.accepted)?local.accepted.filter(num).reduce((a,b)=>a+b,0):local.accepted;
+ return '<tr>'+[title,fmt(n),fmt(w.messages_valid??w.messages),fmt(w.position_count_total),unit(n>0?local.strong_signals*100/n:null,'%',2),unit(w.max_distance/1000,'km',1)].map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>'
+ }).join('');
+ const fresh=t=>num(t)&&(mode!=='live'||Math.abs(now()-t)<150),pi=fresh(p.time)?p:{},w=fresh(pi.wingbits?.time)?pi.wingbits:{};
+ $('host').textContent=pi.host||'@HOST@';
+ $('pi').innerHTML=metric('CPU-Temperatur',unit(pi.temp,'°C',1))+metric('CPU-Last',unit(pi.cpu,'%',1),'',pi.cpu)+metric('Arbeitsspeicher',unit(pi.ram,'%',1),'',pi.ram)+metric('Speicher /',unit(pi.disk,'%',1),'',pi.disk)+metric('Laufzeit',uptime(pi.uptime))+metric('Kernel',pi.kernel||'–')+metric('Zeitsynchronisation',pi.ntp==='yes'?'Synchronisiert':pi.ntp==='no'?'Nicht synchronisiert':'–',pi.ntp==='yes'?'good':pi.ntp==='no'?'warn':'')+metric('readsb-Dienst',pi.decoder||'–',pi.decoder==='active'?'good':'')+metric('RTL2832 · USB',pi.rtl===true?'Erkannt':pi.rtl===false?'Fehlt':'–',pi.rtl===false?'bad':'')+metric('Samples/s · 1 min',unit(m.end>m.start?m.local?.samples_processed/(m.end-m.start)/1e6:null,'MS/s',2))+metric('Stand',pi.time?clock(pi.time):p.time?'Veraltet':'Helfer fehlt',pi.time?'':'warn');
+ $('wbtime').textContent=w.time?clock(w.time):'';
+ $('wb').innerHTML=[['Dienst','service','Aktiv'],['Beast-Eingang','beast','OK'],['Ingestion','ingest','Verbunden'],['GeoSigner','geo','OK']].map(([label,key,yes])=>metric(label,w[key]===true?yes:w[key]===false?'Fehler':'–',w[key]===true?'good':w[key]===false?'bad':'')).join('')+metric('Satelliten',fmt(w.satellites))+'<small>'+(w.time?'Lokaler Status · kein Heartbeat-Nachweis':'Dienst radar2 prüfen')+'</small>';
+ livePoints();table();statusLine()
+}
+function table(){
+ [...$('labels').children].forEach((th,i)=>{th.firstChild.textContent=columns[i]+(i===sort?dir===1?' ↑':' ↓':' ↕');if(i===sort)th.setAttribute('aria-sort',dir===1?'ascending':'descending');else th.removeAttribute('aria-sort')});
+ const q=$('query').value.toUpperCase().trim(),rows=display.filter(t=>[...t.v.slice(0,3),t.id,t.v[7]].join(' ').toUpperCase().includes(q));
+ rows.sort((a,b)=>{let x=a.v[sort],y=b.v[sort];if(x==null||y==null)return (x==null)-(y==null);return dir*(num(x)&&num(y)?x-y:String(x).localeCompare(String(y),'de',{numeric:true}))||a.id.localeCompare(b.id)});
+ $('count').textContent=rows.length+' / '+display.length+' · ≤ 60 s';
+ const active=document.activeElement?.dataset?.id;
+ $('rows').innerHTML=rows.map(t=>'<tr tabindex="0" data-id="'+esc(t.id)+'" class="'+(selected===t.id?'selected':'')+'">'+t.v.map((v,i)=>'<td>'+esc(i<3||i===7?v:i===3&&t.ground?'Boden':fmt(v,i>3?1:0))+'</td>').join('')+'</tr>').join('')||'<tr><td class="empty" colspan="8">'+(q?'Kein Treffer':data.aircraft?'Keine aktuellen Flugzeuge':'Keine Flugzeugdaten geladen')+'</td></tr>';
+ if(active)[...$('rows').children].find(tr=>tr.dataset.id===active)?.focus({preventScroll:true});
+ const t=rows.find(t=>t.id===selected);
+ $('detail').textContent=t?[t.v[0],t.v[7]||"–",t.id,unit(t.x.gs*1.852,'km/h'),unit(t.x.track,'°'),unit((t.x.baro_rate??t.x.geom_rate)*.00508,'m/s',1),t.x.type||'–',fmt(t.x.messages)+' Meldungen'].join(' · '):'Zeile auswählen für Flugdetails und Karte';
+ draw()
+}
+$('rows').onclick=e=>{let id=e.target.closest('tr')?.dataset.id;if(id){selected=selected===id?'':id;table()}};
+$('rows').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();e.target.click()}};
+$('query').oninput=table;
+function draw(){
+ const c=$('plot').getContext('2d'),css=getComputedStyle(document.documentElement),color=k=>css.getPropertyValue('--'+k).trim();
+ const points=display.filter(t=>num(t.d)),max=Math.max(0,...points.map(t=>t.d)),limit=parseInt($('scale').value)||[25,50,100,150,250,350,500,750,1000].find(v=>v>=max)||Math.ceil(max/100)*100;
+ c.setTransform(2,0,0,2,340,340);c.clearRect(-170,-170,340,340);c.strokeStyle=color('rule');c.fillStyle=color('shade');c.beginPath();c.arc(0,0,144,0,7);c.fill();
+ for(let i=1;i<=4;i++){c.beginPath();c.arc(0,0,36*i,0,7);c.stroke()}
+ for(let i=0;i<8;i++){c.beginPath();c.moveTo(0,0);c.lineTo(144*Math.cos(i*Math.PI/4),144*Math.sin(i*Math.PI/4));c.stroke()}
+ c.font='12px system-ui';c.textAlign='center';c.fillStyle=color('mut');['N','O','S','W'].forEach((v,i)=>c.fillText(v,158*Math.sin(i*Math.PI/2),4-158*Math.cos(i*Math.PI/2)));
+ c.fillStyle=color('accent');c.beginPath();c.arc(0,0,4,0,7);c.fill();
+ let shown=0;
+ for(const t of points.sort((a,b)=>(a.id===selected)-(b.id===selected))){
+ if(t.d>limit)continue;shown++;c.save();c.translate(144*t.d/limit*Math.sin(t.b),-144*t.d/limit*Math.cos(t.b));c.fillStyle=color(t.id===selected?'warn':t.ground?'mut':'accent');
+ if(num(t.x.track)){c.rotate(t.x.track*Math.PI/180);c.fill(new Path2D('M0 -8 Q2 -7 1.4 -1 L7 2 L7 3.5 L1.3 2 L1 5 L3 7 L-3 7 L-1 5 L-1.3 2 L-7 3.5 L-7 2 L-1.4 -1 Q-2 -7 0 -8'))}
+ else{c.beginPath();c.arc(0,0,3.8,0,7);c.fill()}c.restore()}
+ $('range').textContent='Radius '+limit+' km';$('pos').textContent=shown+' von '+points.length+' im Kreis'
+}
+$('scale').onchange=draw;
+function statusLine(){
+ const a=data.aircraft,ts=a?.now,offline=location.protocol==='file:',age=num(ts)?now()-ts:null;
+ let stale=mode==='live'&&(age===null||Math.abs(age)>15||now()-lastOk>15);
+ let state=paused?'Pausiert':mode==='demo'?'Demo':mode==='file'?'Datei':error?'Offline':stale?'Veraltet':'Live';
+ $('state').textContent=state;$('state').className='tag '+(state==='Live'?'good':state==='Offline'?'bad':'warn');
+ $('clock').textContent=clock(now());$('stamp').textContent='@NAME@ · '+(num(ts)?'Daten '+clock(ts):'Ortszeit');
+ let note=paused?'Anzeige angehalten. Alle Werte sind eingefroren.':mode==='demo'?'Demo · Alle Zahlen und Flugzeuge sind Beispieldaten.':mode==='file'?'Dateiansicht · Gespeicherte Werte, keine laufende Aktualisierung.':offline?'Lokale Datei · Unter „Datenquelle“ JSON-Dateien laden oder Demo öffnen. Live-Betrieb über den Webserver des Pi.':error?error+(a?' Letzte Daten bleiben sichtbar.':''):stale?'Zeitstempel der Flugzeugdaten fehlt oder weicht um mehr als 15 Sekunden ab.':'';
+ $('notice').textContent=note;$('notice').hidden=!note;
+ $('refresh').textContent=mode==='live'&&!paused?'Aktualisierung alle '+$('interval').value+' s':'Keine automatische Aktualisierung'
+}
+const paths={aircraft:'/readsb/aircraft.json',stats:'/readsb/stats.json',receiver:'/readsb/receiver.json',status:'/readsb/status.json',station:'/radar2/station.json'};
+const preferred={};
+async function get(k){
+ const choices=k==='station'?[paths[k]]:[...new Set([preferred[k],'/radar2/'+k+'.json',paths[k],'/tar1090/data/'+k+'.json','/radar2/'+k+'.json'].filter(Boolean))];
+ let last;
+ for(const url of choices){
+ try{const val=await requestJSON(url,k);preferred[k]=url;return val}catch(e){last=e}
+ }
+ throw last
+}
+async function requestJSON(url,k){
+ const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),4500);
+ try{const res=await fetch(url,{cache:'no-store',signal:ctrl.signal});if(!res.ok)throw Error('HTTP '+res.status);let obj=await res.json();if(!obj||typeof obj!=='object'||k==='aircraft'&&!Array.isArray(obj.aircraft))throw Error('Ungültiges JSON');return obj}
+ finally{clearTimeout(timeout)}
+}
+async function poll(n){
+ if(n!==token||paused||mode!=='live'||location.protocol==='file:')return;
+ let keys=Object.keys(paths).filter(k=>k!=='receiver'||cycle%15===0),issues=[];
+ await Promise.all(keys.map(async k=>{try{let v=await get(k);if(n!==token)return;data[k]=v;if(k==='aircraft'){lastOk=now();error=''}}
+ catch(e){if(n!==token)return;issues.push(paths[k]+' · '+e.message);if(k==='aircraft')error='Flugzeugdaten nicht erreichbar ('+e.message+').';else delete data[k]}}));
+ if(n!==token)return;if(cycle%Math.max(1,Math.floor(60/Number($('interval').value)))===0){try{let v=await requestJSON('/radar2/history.json','history');if(n!==token)return;historyData=v}catch{issues.push('history.json fehlt')}if(n!==token)return;report()}cycle++;$('diagnosis').textContent=[...issues,...keys.filter(k=>data[k]&&preferred[k]).map(k=>'✓ '+preferred[k])].join(' · ');render();timer=setTimeout(()=>poll(n),Number($('interval').value)*1000)
+}
+function stop(){clearTimeout(timer);token++}
+function source(m,obj={}){
+ stop();resetTracks();historyData=m==='demo'?example():obj.history||null;mode=m;data=obj;cycle=0;selected='';paused=false;$('pause').textContent='Pause';$('pause').hidden=m!=='live'||location.protocol==='file:';$('query').value='';$('dlg').close();$('diagnosis').textContent='';error=location.protocol==='file:'?'Lokale Datei':'';render();report();poll(token)
+}
+$('pause').onclick=()=>{stop();paused=!paused;$('pause').textContent=paused?'Weiter':'Pause';statusLine();if(!paused)poll(token)};
+$('settings').onclick=()=>$('dlg').showModal();$('close').onclick=()=>$('dlg').close();$('live').onclick=()=>source('live');
+$('interval').onchange=()=>{stop();statusLine();poll(token)};
+$('files').onchange=async e=>{try{let obj={};for(const f of e.target.files){let k=f.name.toLowerCase().replace(/\.json$/,'');if(Object.hasOwn(paths,k))obj[k]=JSON.parse(await f.text())}
+ if(!Array.isArray(obj.aircraft?.aircraft))throw Error('Bitte aircraft.json mit auswählen.');source('file',obj)}catch(err){$('diagnosis').textContent=err.message}finally{e.target.value=''}};
+$('demo').onclick=()=>{
+ const t=now(),aircraft=['DLH101','EWG202','RYR303','SAS404','KLM505','BAW606','AFR707','IBE808','EZY909','CFG110','TOM220','SWR330'].map((flight,i)=>({flight,hex:(0xabc000+i).toString(16),r:'DEMO-'+String.fromCharCode(65+i),t:['E295','A320','AT76','A321','B738','P208'][i%6],alt_baro:i===5?'ground':900+3200*i,seen:i*.8,track:i*67%360,gs:120+24*i,lat:@LAT@+Math.cos(i*2.7)*(i+1)*.18,lon:@LON@+Math.sin(i*2.7)*(i+1)*.21,rssi:-3-i*2.1,messages:380+i*75,type:'adsb_icao'}));
+ const win=n=>({start:t-n*60,end:t,messages_valid:6000*n,position_count_total:900*n,max_distance:300000,local:{accepted:[5900*n,100*n],strong_signals:300*n,samples_processed:144000000*n,signal:-10,noise:-32,peak_signal:-1.5,bad:240000*n,unknown_icao:150000*n,samples_dropped:0,samples_lost:0,gain:36.4}});
+ source('demo',{status:{uptime:86400},aircraft:{aircraft,now:t},receiver:{version:'Demo'},stats:{last1min:win(1),last5min:win(5),last15min:win(15),total:{...win(1440),max_distance:450000},gain_db:36.4,estimated_ppm:0},station:{host:'@HOST@',rtl:true,ntp:'yes',decoder:'active',time:t,cpu:15,ram:30,disk:20,temp:42,uptime:86400,wingbits:{time:t,service:true,beast:true,ingest:true,geo:true,satellites:12}}})
+};
+@CODE@
+source('live');setInterval(statusLine,1000);
+if(location.protocol==='file:')$('dlg').showModal();
+</script></body></html>

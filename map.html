@@ -1,0 +1,11 @@
+<article id="geo" hidden>
+<div class="line"><h2>Flugkarte <small> · @NAME@</small></h2><div class="tools">
+<select id="span" aria-label="Spurdauer"><option value="900">15 min</option><option value="3600">1 h</option><option value="21600">6 h</option><option value="28800">8 h</option><option value="86400">24 h</option></select>
+<button id="archive">Spuren laden</button><button id="centerMap">Zentrieren</button></div></div>
+<div class="mapwrap"><canvas id="chart" aria-label="Flugkarte mit Flugspuren"></canvas><div class="zoom"><button id="plus" aria-label="Vergrößern">+</button><button id="minus" aria-label="Verkleinern">−</button></div><div class="scale" id="ruler"></div></div>
+<div class="line"><div class="tools"><input type="search" id="lookup" placeholder="Flug oder Airline" aria-label="Flug oder Airline"><select id="plane" aria-label="Flug auswählen"><option value="">Alle Flüge</option></select></div>
+<div class="tools"><label><input id="names" type="checkbox" checked> Rufzeichen</label><label><input id="apt" type="checkbox" checked> Flugplätze</label><label><input id="lines" type="checkbox" checked> Spuren</label><button id="trackCSV">Spur ↓</button></div></div>
+<p id="infoMap"></p><small id="archiveState"></small>
+<div class="line"><small>Höhe · <b style="color:#17bdab">●</b> unter 1 km　<b style="color:#36a4ff">●</b> 1–5 km　<b style="color:#b18bf4">●</b> 5–10 km　<b style="color:#dc9629">●</b> ab 10 km</small><small>Natural Earth · OurAirports · Public Domain</small></div>
+<details><summary>Daten und Lizenzen</summary>Regionale Übersichtskarte, keine Navigationskarte. <a href="https://www.naturalearthdata.com/">Natural Earth</a> und <a href="https://ourairports.com/data/">OurAirports</a> · Public Domain. Betreiber nach ICAO-Präfix aus <a href="https://openflights.org/data.php">OpenFlights</a> mit Ergänzungen, <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> und <a href="https://opendatacommons.org/licenses/dbcl/1-0/">DbCL</a>. Zuordnungen können veraltet sein. <button id="dbsave">Airline-Datenbank ↓</button></details>
+</article>

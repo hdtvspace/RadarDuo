@@ -1,0 +1,17 @@
+[Unit]
+Description=RadarDuo 2.1.1 tracks
+After=network.target
+[Service]
+User=pi
+WorkingDirectory=/var/lib/radar2
+ExecStart=/usr/bin/python3 /opt/radar2/tracks.py /var/www/html/radar2
+Restart=always
+RestartSec=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/radar2 /var/www/html/radar2
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+Environment=NO_COLOR=1
+[Install]
+WantedBy=multi-user.target
