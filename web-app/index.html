@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="de">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101923"><title>RadarDuo · Stationskonsole</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<div id="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="logo"><i></i><b></b></div><div><strong>RadarDuo</strong><small>STATIONSKONSOLE</small></div></div>
+ <div class="nav-label">BETRIEB</div>
+ <nav id="nav"></nav>
+ <div class="nav-label">STATIONEN</div>
+ <nav id="station-nav"></nav>
+ <div class="nav-label">VERWALTUNG</div>
+ <nav id="manage-nav"></nav>
+ <div class="side-footer"><span class="local-dot"></span><div><strong>Lokaler Datenspeicher</strong><small>Manuelle Messdaten · privat</small></div></div>
+</aside>
+<div class="workspace">
+<header class="topbar"><div class="bread"><button class="icon-btn mobile-menu" id="menu" aria-label="Menü öffnen">☰</button><span>RadarDuo</span><span class="slash">/</span><strong id="breadcrumb">Übersicht</strong></div><div class="top-actions"><span class="date" id="today"></span><button class="button secondary" id="theme" title="Farbschema umstellen" aria-label="Farbschema umstellen">◐</button><button class="button primary" data-action="measure">＋ Messwerte erfassen</button></div></header>
+<main id="main" tabindex="-1"></main>
+<footer class="main-footer"><span>RadarDuo · ADS-B / AIS Operations</span><span>Manuelle Erfassung · keine Live-Verbindung zu den Empfängern</span></footer>
+</div>
+</div>
+<div id="modal" class="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title"></h2><button class="icon-btn" data-action="close-modal" aria-label="Schließen">✕</button></div><div id="modal-content"></div></div></div><div id="toast" role="status" aria-live="polite"></div><input type="file" id="backup-file" accept=".json,application/json" hidden>
+<script src="app.js"></script>
+</body></html>

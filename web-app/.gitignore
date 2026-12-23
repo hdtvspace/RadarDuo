@@ -1,0 +1,8 @@
+# Local backups and exported operational documents
+RadarDuo_Backup_*.json
+RadarDuo_Stationsdokumentation_*.md
+.env
+.env.*
+*.log
+.DS_Store
+.openai/
